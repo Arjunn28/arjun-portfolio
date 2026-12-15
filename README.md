@@ -1,4 +1,4 @@
-# Arjun AN — Portfolio
+# Arjun AN | Portfolio
 
 AI Engineer portfolio site. Dark editorial aesthetic, Next.js 15, Tailwind, Framer Motion.
 
@@ -50,7 +50,7 @@ RESEND_API_KEY=re_your_key_here
 CONTACT_EMAIL=arjun.2001.an@gmail.com
 ```
 
-**Get a free Resend API key** at [resend.com](https://resend.com) — 3,000 emails per month free, no credit card.
+**Get a free Resend API key** at [resend.com](https://resend.com): 3,000 emails per month free, no credit card.
 
 Until you verify a custom domain in Resend, emails send from `onboarding@resend.dev` which works immediately for testing. The contact form works even without a Resend key, but submissions will return a 500 error.
 
@@ -70,8 +70,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 Everything that is "content" lives in two files so you can update without digging through components:
 
-- `lib/data.ts` — projects list, experience bullets, principles, social links
-- `lib/case-studies.ts` — full case study content for each featured project
+- `lib/data.ts`: projects list, experience bullets, principles, social links
+- `lib/case-studies.ts`: full case study content for each featured project
 
 Common tweaks:
 

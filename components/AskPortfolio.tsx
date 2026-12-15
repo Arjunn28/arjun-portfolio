@@ -26,7 +26,7 @@ type Message = {
   streaming?: boolean;
 };
 
-// Lightweight markdown renderer — handles bold, inline code, line breaks
+// Lightweight markdown renderer: handles bold, inline code, line breaks
 function renderMarkdown(text: string): React.ReactNode {
   const lines = text.split("\n");
   return lines.map((line, i) => {
@@ -175,7 +175,7 @@ export function AskPortfolio() {
         updated[updated.length - 1] = {
           role: "assistant",
           content:
-            "ARIA seems to be napping. Try again in 30 seconds — or reach out to Arjun directly through the contact form!",
+            "ARIA seems to be napping. Try again in 30 seconds, or reach out to Arjun directly through the contact form!",
           streaming: false,
         };
         return updated;

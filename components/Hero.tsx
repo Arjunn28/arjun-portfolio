@@ -120,9 +120,7 @@ export function Hero() {
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
               <a
-                href={socialLinks.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${socialLinks.email}`}
                 className="group inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.15em] text-ink-200 border border-ink-700 px-4 py-3 hover:border-accent hover:text-accent transition-all"
               >
                 Email
@@ -148,7 +146,7 @@ export function Hero() {
                     <div className="w-3 h-3 rounded-full bg-ink-700" />
                   </div>
                   <div className="font-mono text-[10px] text-ink-500 uppercase tracking-widest">
-                    zsh — arjun@portfolio
+                    zsh · arjun@portfolio
                   </div>
                 </div>
 

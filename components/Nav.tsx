@@ -33,7 +33,7 @@ export function Nav() {
           : "bg-transparent"
       )}
     >
-            {/* ARIA announcement strip — always visible */}
+            {/* ARIA announcement strip, always visible */}
       <div className="border-b border-ink-800/60 bg-ink-950/60 py-1.5 px-4">
         <div className="flex items-center justify-center gap-2">
           <Sparkles className="w-2.5 h-2.5 text-accent flex-shrink-0" />

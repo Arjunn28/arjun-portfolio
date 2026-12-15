@@ -3,11 +3,11 @@ import Link from "next/link";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "DocCypher — IFML Research Symposium 2026 | Arjun",
+  title: "DocCypher: IFML Research Symposium 2026 | Arjun",
   description:
     "Hybrid retrieval for grounded document question answering, built to run in 200 MB. Poster presented at the IFML Research Symposium 2026, UT Austin.",
   openGraph: {
-    title: "DocCypher — IFML Research Symposium 2026",
+    title: "DocCypher: IFML Research Symposium 2026",
     description:
       "Hybrid retrieval for grounded document question answering, built to run in 200 MB.",
     url: "https://ai-with-arjun.vercel.app/ifml",
