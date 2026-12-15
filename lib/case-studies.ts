@@ -20,6 +20,171 @@ export type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  gridpulse: {
+    slug: "gridpulse",
+    title: "GridPulse",
+    subtitle: "Texas Grid Predictability in the Data Center Era",
+    oneLiner:
+      "A machine learning study of 67,600 hours of ERCOT grid and weather data that asks whether AI data center growth has made Texas electricity harder to predict.",
+    problem:
+      "For decades Texas demand was easy to forecast: when it is hot, air conditioners run and demand climbs. Data centers do not follow the weather. They run at a steady level day and night, and ERCOT's queue of large-load requests passed 233 GW at the end of 2025, more than 70% of it data centers. If a growing share of demand no longer follows the weather, does the grid become harder to predict? Simulation studies assume how this load behaves. I could not find one that measured it from the actual hourly record.",
+    sections: [
+      {
+        heading: "What I built",
+        paragraphs: [
+          "An end-to-end analysis of hourly ERCOT data from January 2019 to September 2026, built from public sources only: the EIA-930 grid monitor (demand, ERCOT's own day-ahead forecast and generation by fuel), demand for each of the 8 weather zones and ERA5 weather from Open-Meteo at the stations used in earlier ERCOT research.",
+          "I tested four hypotheses with linear models (OLS, Ridge, Lasso), tree models (random forest, gradient boosting), PCA with K-means clustering of daily load shapes, bootstrap confidence intervals and classifiers for grid stress hours. Every forecast is scored year by year with time-ordered cross-validation, so no model ever trains on the future.",
+          "The repo ships a frozen 12 MB data snapshot, a headless notebook runner, a script that checks 31 key numbers against the reference run and pytest checks on the data and features. The findings are published as a static site on GitHub Pages.",
+        ],
+      },
+      {
+        heading: "Hypotheses and verdicts",
+        paragraphs: [
+          "H1. Always-on load raises the overnight floor faster than the afternoon peak. Supported: since 2019 the daily low rose 41% and the daily high 34%, and Far West Texas grew from 7.7% to 13.5% of all demand.",
+          "H2. This makes Texas load harder to predict. Rejected for demand: 24-hour-ahead error stays around 3% and is lowest in the latest year. Net load did get harder (10.6% to 12.4%), but because the solar fleet tripled, not because of the new load.",
+          "H3. Texas load is becoming less weather-driven for its size. Supported: each degree of heat added 5.8% of base demand in 2019 and 4.6% in 2025, a drop whose 95% interval does not touch zero. In Far West Texas the share of demand that weather explains fell from 0.65 to 0.21.",
+          "H4. Grid stress hours can be flagged a day ahead better than \"same as yesterday\". Partly: the yesterday rule scores 0.75 AUC-PR and the best model 0.77, but logistic regression misses half as many stress hours (66 vs 130).",
+        ],
+      },
+      {
+        heading: "Pipeline",
+        code: `EIA-930 BALANCE + SUBREGION     Open-Meteo ERA5 (8 stations)
+              |                              |
+              +------- align to UTC hour ----+
+                              |
+             Demand-weighted Texas weather signal
+                              |
+         Features: weather, calendar, lagged demand
+                              |
+   +-------------+------------+-------------+-------------+
+   |             |            |             |             |
+ Load shape   Forecasts    Weather      Stress hour   Zone-level
+ PCA+K-means  OLS to GBM   response     classifiers   regressions
+              (by year)    (bootstrap)  (vs yesterday)
+                              |
+         Frozen snapshot + 31 checked numbers + pytest`,
+      },
+    ],
+    decisions: [
+      {
+        title: "Catching five data bugs that never raised an error",
+        body: "EIA renamed its columns in 2024, the two sources stamp hours differently, two columns shared a name, the target was misaligned by a day and same-hour wind and solar let the model rebuild the answer by arithmetic. None of them failed loudly. Each would have corrupted the results, so every one now has a test.",
+      },
+      {
+        title: "Time-ordered validation instead of random splits",
+        body: "Random splits let a model learn from next week to predict last week, which flatters every score on a time series. Each forecast trains only on earlier years and is scored on the next one, five times. That is also what made the year-by-year comparison possible.",
+      },
+      {
+        title: "Weighting weather by where the demand is",
+        body: "A single Texas temperature hides the fact that Houston and Far West Texas behave very differently. I built one weather signal per zone and weighted it by each zone's share of demand, which is what exposed Far West Texas as the place where demand stopped following the weather.",
+      },
+      {
+        title: "Reporting the hypothesis that failed",
+        body: "I expected the new load to make demand harder to forecast. It did not. Instead of bending the question, the conclusion says so plainly and points to the real new difficulty, which is on the supply side as solar grows.",
+      },
+    ],
+    results: [
+      { metric: "Hours of grid data", value: "67,600 (2019 to 2026)" },
+      { metric: "Day-ahead demand forecast error", value: "About 3% every year" },
+      { metric: "Far West weather fit (R²)", value: "0.65 → 0.21" },
+      { metric: "Cooling response per degree", value: "5.8% → 4.6% of base" },
+      { metric: "Reference numbers checked", value: "31, reproducible" },
+    ],
+    improvements: [
+      "Run the same analysis on other US grids (PJM, MISO, CAISO and SPP) to see whether Texas stands out.",
+      "Use weather forecasts instead of actual weather as inputs, so the errors match what an operator would see in real time.",
+      "Add customer-type data if ERCOT publishes it. Today the Far West pattern fits data center growth but cannot prove it, since oil and gas activity is another possible driver.",
+    ],
+    demonstrates: [
+      "Turning an open policy question into testable hypotheses with clear verdicts",
+      "Time series forecasting with honest, time-ordered validation",
+      "Unsupervised learning (PCA and K-means) and classification on real public data",
+      "Statistical rigor with bootstrap confidence intervals",
+      "Reproducible research: frozen data, checked reference numbers and tests",
+    ],
+  },
+  "bug-risk-radar": {
+    slug: "bug-risk-radar",
+    title: "Bug Risk Radar",
+    subtitle: "Predicting Exploited Vulnerabilities on Day One",
+    oneLiner:
+      "A model that reads a new software vulnerability on the day it is published and ranks how likely attackers are to use it, tested on 145,022 CVEs it had never seen.",
+    problem:
+      "About 48,000 CVEs were published in 2025, more than 130 a day, and only about 1 in 200 is ever used in a real attack. Teams have long sorted by CVSS severity, but severity measures how bad a bug could be, not how likely anyone is to attack it. Since April 2026 NIST no longer enriches about 80% of new CVEs, so most bugs now arrive with only a short description, a vendor, a product and sometimes the reporter's own score. The question: using only that day-one information, can a model find the bugs attackers will use?",
+    sections: [
+      {
+        heading: "What I built",
+        paragraphs: [
+          "Bug Risk Radar is a ridge logistic regression over 365,933 CVEs from 2010 to 2026. For each new CVE it reads the description as TF-IDF word and word-pair weights, the reporter's own CVSS parts, the vendor and reporting organization, engineered flags such as \"remote\" and \"unauthenticated\" and the vendor's recent history on CISA's Known Exploited Vulnerabilities (KEV) list. KEV is the label.",
+          "I compared six models (ridge, lasso, Naive Bayes, random forest, XGBoost and an MLP on sentence embeddings) against four baselines. Each trains on earlier years and is scored on the next, five times. The 2025 to 2026 CVEs were locked away and scored once, after every setting was frozen. The main measure is PR-AUC, because exploited bugs are rare.",
+          "Beyond the main model, I tested whether NIST's extra data really helps and used survival analysis (Kaplan-Meier curves and a Cox model) to see which bugs reach the KEV list fastest. The results are published as an interactive site where you can read a bug the way the model does.",
+        ],
+      },
+      {
+        heading: "Hypotheses and verdicts",
+        paragraphs: [
+          "H1. A day-one model beats sorting by CVSS severity. Supported: +0.032 PR-AUC on the locked test set (95% CI +0.021 to +0.050), written down before the test set was scored.",
+          "H2. NIST's extra data does not improve the day-one model. Rejected on today's database (+0.021 PR-AUC), but it holds when NIST data is rebuilt as it stood 7 days after publication (-0.010, 95% CI -0.032 to +0.011). On the day it mattered, a third of 2021 bugs had no NIST data yet.",
+          "H3. Day-one features predict how fast an exploited bug reaches the KEV list. Supported: attack vectors differ (log-rank p = 9.3e-05) and a named vendor doubles the listing rate (hazard ratio 2.13).",
+        ],
+      },
+      {
+        heading: "Pipeline",
+        code: `CVE List (day-one fields)      CISA KEV (labels)
+              |                             |
+              +-------------+---------------+
+                            |
+   Strip hindsight sentences ("exploited in the wild")
+                            |
+   TF-IDF text + CNA CVSS + vendor + flags + KEV history
+                            |
+   Ridge logistic regression  ← 6 models, 4 baselines
+                            |   5 yearly folds
+   Locked 2025 to 2026 test set, scored once
+                            |
+   Top 100 a month: 34% caught (CVSS 17%, EPSS 24%)
+
+   NVD change history → H2 only    EPSS → benchmark only`,
+      },
+    ],
+    decisions: [
+      {
+        title: "Removing the sentences that give the answer away",
+        body: "Some descriptions already say a bug is being attacked, like Apple's \"may have been exploited\". Removing only the phrases was not enough: the model learned the leftover \"Apple is\" and its validation score more than doubled. I now remove the whole sentence. A model that reads the answer looks brilliant and is useless.",
+      },
+      {
+        title: "A simple ridge model over XGBoost and embeddings",
+        body: "Ridge had the best mean PR-AUC across five yearly folds (0.075 against 0.052 for XGBoost) and held up better when the 2026 mix of reporting organizations shifted. XGBoost fell from 0.063 to 0.009 on 2026 bugs. Ridge is also easy to read, which matters when a security team has to trust the ranking.",
+      },
+      {
+        title: "Measuring NIST data as it stood at the time",
+        body: "NIST changed at least one field after the KEV listing for 79.5% of exploited 2021 bugs. Testing on today's database would credit NIST with hindsight. Rebuilding its fields from the change history as they stood a week after publication flipped the answer.",
+      },
+      {
+        title: "Removing the year column and fixing a fake vendor",
+        body: "A publication-year feature let the model guess a trend it could never check, so it is gone and a test fails if it returns. A cleanup step also turned every \"n/a\" vendor into one huge fake vendor. Neither raised an error; both would have bent the results.",
+      },
+    ],
+    results: [
+      { metric: "Exploited bugs caught at 100 a month", value: "34% vs 17% CVSS" },
+      { metric: "Lead over EPSS at that budget", value: "+10.1 points" },
+      { metric: "Test PR-AUC", value: "0.046 vs 0.014 CVSS" },
+      { metric: "Test ROC-AUC", value: "0.888" },
+      { metric: "CVEs in the locked test set", value: "145,022" },
+    ],
+    improvements: [
+      "Score each day's new CVEs automatically and publish the ranked list.",
+      "Check the labels against other lists of exploited bugs, such as CIRCL and ENISA, since KEV misses some.",
+      "Retrain every month so the model keeps up with drift, like the 2026 shift in which organizations publish CVEs.",
+    ],
+    demonstrates: [
+      "Framing a real security triage problem as a ranking task under a fixed budget",
+      "Finding and removing label leakage that would have inflated every score",
+      "Time-aware evaluation with a locked test set and paired bootstrap tests",
+      "Survival analysis (Kaplan-Meier and Cox) alongside classification",
+      "Choosing an interpretable model on evidence, not on fashion",
+    ],
+  },
   "sentinel-ai": {
     slug: "sentinel-ai",
     title: "Sentinel AI",
