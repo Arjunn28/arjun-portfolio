@@ -13,6 +13,46 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "gridpulse",
+    title: "GridPulse",
+    tagline:
+      "Has AI data center growth made Texas electricity harder to predict? Models 67,600 hours of ERCOT grid and weather data with forecasting, clustering and classification. Demand is still predictable, but a shrinking share of it follows the weather.",
+    category: "ML · Forecasting",
+    year: "2026",
+    stack: [
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "statsmodels",
+      "Gradient Boosting",
+      "PCA + K-means",
+    ],
+    liveUrl: "https://arjunn28.github.io/gridpulse/",
+    githubUrl: "https://github.com/Arjunn28/gridpulse",
+    featured: true,
+    metric: { label: "Far West weather fit (R²)", value: "0.65 → 0.21" },
+  },
+  {
+    slug: "bug-risk-radar",
+    title: "Bug Risk Radar",
+    tagline:
+      "Predicts which new software bugs attackers will exploit, using only day-one data. Tested on 145,022 CVEs from 2025 to 2026, it catches 34% of exploited bugs at 100 reviews a month, twice the rate of sorting by CVSS severity.",
+    category: "ML · Security",
+    year: "2026",
+    stack: [
+      "Python",
+      "scikit-learn",
+      "TF-IDF",
+      "XGBoost",
+      "SHAP",
+      "lifelines",
+    ],
+    liveUrl: "https://arjunn28.github.io/bug-risk-radar/",
+    githubUrl: "https://github.com/Arjunn28/bug-risk-radar",
+    featured: true,
+    metric: { label: "Exploited bugs caught", value: "2x CVSS" },
+  },
+  {
     slug: "sentinel-ai",
     title: "Sentinel AI",
     tagline:
