@@ -84,7 +84,7 @@ export function Hero() {
               className="text-ink-400 text-base max-w-xl leading-relaxed mb-10 text-pretty"
             >
               Three years building AI at scale inside a Fortune 500 retailer, now
-              deepening the research side through graduate work and teaching.
+              deepening the research side through graduate work.
               Still building, still shipping.
             </motion.p>
 
