@@ -17,7 +17,7 @@ const achievements: Achievement[] = [
     title: "Certified Trainer",
     org: "Training and Development | Junior Chamber International",
     body: "Trained 350+ students & participants across India, focusing on public speaking, ethical use of AI, personal grooming, and effective study techniques. Known for simplifying complex ideas and creating highly engaging learning environments that drive real behavioral change.",
-    year: "2025 — Present",
+    year: "2025 – Present",
   },
   {
     image: "/president.png",

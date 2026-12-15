@@ -101,7 +101,7 @@ export const experience: ExperienceItem[] = [
   {
     role: "Data Analyst",
     company: "Fortune 50 Retailer",
-    period: "Aug 2023 — Present",
+    period: "Aug 2023 – Present",
     location: "Bengaluru, India",
     bullets: [
       "Architected an AI agent deployed across 167 business categories that replaced dependency on external category managers, orchestrating LLM calls governed by structured prompts and guardrails",
@@ -125,7 +125,7 @@ export const experience: ExperienceItem[] = [
   {
     role: "AI/ML Intern",
     company: "Tata Consultancy Services",
-    period: "Jun 2022 — Sep 2022",
+    period: "Jun 2022 – Sep 2022",
     location: "Bengaluru, India",
     bullets: [
       "Expanded autonomous-vehicle edge-case test coverage by processing 1M+ simulation records and NPC behavioural data against ASAM OpenDRIVE and OpenSCENARIO standards",

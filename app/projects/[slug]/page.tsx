@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = study?.oneLiner || project?.tagline || "";
 
   return {
-    title: `${title} — Arjun AN`,
+    title: `${title} | Arjun AN`,
     description,
   };
 }

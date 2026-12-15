@@ -16,7 +16,7 @@ const education: Role[] = [
   {
     role: "M.S. Information Studies · AI, Data Science and Analytics",
     company: "The University of Texas at Austin",
-    period: "Aug 2026 — May 2028",
+    period: "Aug 2026 – May 2028",
     location: "Austin, TX",
     logo: "/ut_austin.png",
     current: true,
@@ -24,7 +24,7 @@ const education: Role[] = [
   {
     role: "B.E. Computer Science and Business Systems · 9.47 / 10 (3.8/4.0 US Equivalent)",
     company: "JSS Science and Technology University",
-    period: "Jul 2019 — Aug 2023",
+    period: "Jul 2019 – Aug 2023",
     location: "Mysuru, India",
     logo: "/jss.png",
   },
@@ -34,7 +34,7 @@ const workRoles: Role[] = [
   {
     role: "Teaching Assistant · Innovation and Entrepreneurship Honours",
     company: "McCombs School of Business, UT Austin",
-    period: "Aug 2026 — Present",
+    period: "Aug 2026 – Present",
     location: "Austin, TX",
     logo: "/mccombs.png",
     current: true,
@@ -42,14 +42,14 @@ const workRoles: Role[] = [
   {
     role: "Data Analyst",
     company: "Target Corporation",
-    period: "Aug 2023 — Jul 2026",
+    period: "Aug 2023 – Jul 2026",
     location: "Bengaluru, India",
     logo: "/target.png",
   },
   {
     role: "AI/ML Intern",
     company: "Tata Consultancy Services",
-    period: "Jun 2022 — Sep 2022",
+    period: "Jun 2022 – Sep 2022",
     location: "Bengaluru, India",
     logo: "/tcs.png",
   },
@@ -59,7 +59,7 @@ const leadershipRoles: Role[] = [
   {
     role: "Certified Zone Trainer",
     company: "JCI India · Zone",
-    period: "2025 — Present",
+    period: "2025 – Present",
     location: "India",
     logo: "/jci.png",
     current: true,
@@ -67,7 +67,7 @@ const leadershipRoles: Role[] = [
   {
     role: "President",
     company: "JCI Mysore Brindavan",
-    period: "Jan 2024 — Dec 2024",
+    period: "Jan 2024 – Dec 2024",
     location: "Mysore",
     logo: "/jci.png",
   },
