@@ -188,17 +188,18 @@ export const caseStudies: Record<string, CaseStudy> = {
   "sentinel-ai": {
     slug: "sentinel-ai",
     title: "Sentinel AI",
-    subtitle: "Autonomous Retail Intelligence Agent",
+    subtitle: "Scheduled Retail Monitoring with LLM Reports",
     oneLiner:
-      "An autonomous AI agent that monitors retail performance on a schedule, flags anomalies using statistical analysis and dispatches HTML email alerts without a human in the loop.",
+      "A scheduled workflow that checks retail sales and stock, flags anomalies with z-scores and uses an LLM to turn the numbers into a short report with recommendations.",
     problem:
       "Retail operations teams drown in data but starve for signal. A store going off-trend on Wednesday does not get noticed until the Monday review meeting. By then the window to act has closed. The bottleneck is not data availability, it is the human time required to read it.",
     sections: [
       {
         heading: "What I built",
         paragraphs: [
-          "Sentinel AI runs on an hourly APScheduler cycle. At each tick it queries a SQLite database of retail performance records, runs z-score analysis at ±2.0 SD with 95% confidence to surface anomalies, passes flagged records to a Llama 3.3 70B reasoning loop, generates a structured HTML email alert with findings and dispatches the alert autonomously.",
-          "The React dashboard visualises the full reasoning trace in real time, so the system is observable rather than a black box.",
+          "Sentinel AI runs on an hourly APScheduler cycle. Each run queries a SQLite database of synthetic retail data, flags products whose recent sales sit 2 or more standard deviations from their 30-day mean and checks how many days of stock are left. If something is critical it sends an HTML email alert. GPT-OSS 120B then writes the report from numbers Python has already computed.",
+          "Python controls the order of every step and the LLM is called once. It is a fixed workflow today. Letting the model choose its own tools is the next version.",
+          "The React dashboard shows a trace of each run: which step ran, what it found and why that step exists. Email alerts work locally. The hosted demo cannot send them because Render's free tier blocks SMTP.",
         ],
       },
       {
@@ -209,48 +210,50 @@ export const caseStudies: Record<string, CaseStudy> = {
        |
   Z-score engine     ← arithmetic decoupled from LLM
        |
-  Anomaly records
+  Inventory check
        |
-  Llama 3.3 70B      ← reasoning and narrative only
+  Email alert        ← only if something is critical
+       |
+  GPT-OSS 120B       ← writes the report, nothing else
   (Groq API)
        |
-  Structured HTML email
+  Report + run trace saved to SQLite
        |
-  SMTP dispatch
-       |
-  React dashboard    ← full reasoning trace visible`,
+  React dashboard`,
       },
     ],
     decisions: [
       {
         title: "Decoupling LLM reasoning from arithmetic",
-        body: "The most important architectural call in this project. Early versions let the LLM run the z-score calculation. It hallucinated. Not sometimes. Reliably. LLMs are not calculators and treating them as one produces subtly wrong alerts that are worse than no alerts. The fix: the z-score engine is pure Python math. The LLM only receives pre-computed anomaly records and is responsible for narrative and reasoning, what it is actually good at.",
+        body: "The most important architectural call in this project. Early versions let the LLM run the z-score calculation. It hallucinated. Not sometimes. Reliably. LLMs are not calculators and treating them as one produces subtly wrong alerts that are worse than no alerts. The fix: the z-score engine is pure Python math. The LLM only receives pre-computed numbers and is responsible for the written report, what it is actually good at.",
       },
       {
         title: "SQLite over a hosted database",
-        body: "A hosted Postgres would have been overkill for the demo scale and introduced a free-tier cold-start dependency. SQLite keeps the deployment self-contained. For production at real retail scale, the query layer would swap to Postgres without touching the agent logic. SQLAlchemy's ORM abstraction makes this a one-line config change.",
+        body: "A hosted Postgres would have been overkill for the demo scale and introduced a free-tier cold-start dependency. SQLite keeps the deployment self-contained. For production at real retail scale, the query layer would swap to Postgres with small changes to the SQL and no change to the workflow.",
       },
       {
-        title: "Structured prompts with guardrails over free-form LLM calls",
-        body: "The agent operates on a fixed tool loop with defined input and output schemas at every step. The LLM cannot hallucinate a tool call that does not exist or skip a required field. This is the difference between a demo that works once and a system that runs unattended at 3am.",
+        title: "A fixed sequence over free tool choice",
+        body: "The checks are the same on every run, so Python calls them in a fixed order and the LLM is used once. That makes runs predictable, cheap and easy to debug. If the LLM call fails, detection and alerts still run and a basic report is saved.",
       },
     ],
     results: [
-      { metric: "Anomaly detection confidence", value: "95% (±2.0 SD)" },
-      { metric: "Cycle frequency", value: "Hourly, autonomous" },
+      { metric: "Anomaly threshold", value: "±2.0 SD from 30-day mean" },
+      { metric: "Cycle frequency", value: "Hourly while the server is awake" },
       { metric: "Peak memory", value: "Under 200MB" },
       { metric: "Infrastructure cost", value: "$0 (free tier)" },
-      { metric: "Human intervention", value: "None after deploy" },
+      { metric: "LLM calls per run", value: "1" },
     ],
     improvements: [
-      "Add an evaluation harness to systematically measure whether the LLM's narrative accurately reflects the anomaly records it received. Faithfulness and grounding scoring would make this production-ready.",
-      "Persist reasoning traces to an append-only log for historical audit. The dashboard currently shows only the current cycle.",
-      "Add a human-in-the-loop checkpoint for high-severity alerts. Fully autonomous dispatch is fine for informational alerts but a confirmation step for critical findings reduces alert fatigue from false positives.",
+      "Add evals. The simulator already injects spikes and crashes, so they can be logged as ground truth to measure detector precision and recall. The 3-day average misses many one-day events, so this comes first.",
+      "Check the LLM's report against the numbers it was given and score how faithful it is.",
+      "Let the model choose its own tools with a step limit and expose those tools through an MCP server.",
+      "Keep every run. Reports are saved once per day, so later runs overwrite earlier ones.",
+      "Add a human-in-the-loop checkpoint for high-severity alerts. A confirmation step for critical findings reduces alert fatigue from false positives.",
     ],
     demonstrates: [
-      "Autonomous agent design with a real, scheduled production loop",
-      "Statistical anomaly detection correctly decoupled from LLM reasoning",
-      "Structured prompt engineering with output schema enforcement",
+      "Scheduled LLM workflow design with a clear split between code and model",
+      "Statistical anomaly detection decoupled from the LLM",
+      "Structured prompting with a fallback when the LLM call fails",
       "Full-stack deployment across FastAPI, React and SMTP integration",
       "Honest evaluation of system limitations and production gaps",
     ],
@@ -260,7 +263,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     title: "DocCypher",
     subtitle: "Hybrid RAG Document Intelligence System",
     oneLiner:
-      "A document question-answering system that returns citation-enforced, page-grounded answers from PDFs using hybrid retrieval that fuses BM25 and dense vector search.",
+      "A document question-answering system that answers from PDFs with page-level citations using hybrid retrieval that fuses BM25 and dense vector search.",
     problem:
       "Standard RAG systems return confident-sounding hallucinations. They retrieve the wrong chunks, the LLM pattern-matches plausible text and the user has no way to verify the answer. For any real-world document Q&A, answers must be grounded in specific pages the user can audit.",
     sections: [
@@ -268,19 +271,19 @@ export const caseStudies: Record<string, CaseStudy> = {
         heading: "What I built",
         paragraphs: [
           "DocCypher accepts a PDF, chunks and indexes it twice (once via BM25 for lexical matching, once via dense embeddings for semantic retrieval), then fuses the two using Reciprocal Rank Fusion with k=60. The top 20 candidates are reranked down to 5, which become context for the LLM.",
-          "Every answer includes page citations. Users can click through to the exact source. This is retrieval engineering, not a ChatGPT wrapper.",
+          "Every answer includes page citations. Clicking a citation shows the source passage, file and page. This is retrieval engineering, not a ChatGPT wrapper.",
         ],
       },
       {
         heading: "Retrieval pipeline",
         code: `PDF upload
      |
-  Chunking (semantic splits)
+  Chunking (1500 chars, 150 overlap)
      |
      +-----------------+
      |                 |
   BM25 index      Dense embeddings
-  (lexical)       (all-MiniLM-L6-v2)
+  (lexical)       (gemini-embedding-2)
      |                 |
      +--------+--------+
               |
@@ -288,7 +291,7 @@ export const caseStudies: Record<string, CaseStudy> = {
               |
      Top 20 candidates
               |
-     Reranker → top 5
+     Keyword-overlap reranker → top 5
               |
      GPT-OSS 120B (Groq)
               |
@@ -298,7 +301,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     decisions: [
       {
         title: "Hybrid retrieval over pure dense vectors",
-        body: "Dense embeddings miss exact keyword matches. BM25 misses semantic paraphrases. Real users query both ways. Fusing the two via RRF captures precision and recall simultaneously. Pure vector search is a worse baseline than most tutorials suggest.",
+        body: "Dense embeddings miss exact keyword matches. BM25 misses semantic paraphrases. Real users query both ways. Fusing the two via RRF covers both cases.",
       },
       {
         title: "API-based embeddings over local model",
@@ -306,7 +309,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
       {
         title: "Reranking before LLM context",
-        body: "The initial retrieval surfaces 20 plausible candidates. The LLM only sees 5. That reranking step is what keeps answers grounded. Without it, the LLM pattern-matches across 20 noisy chunks and produces confident-sounding nonsense.",
+        body: "The initial retrieval surfaces 20 plausible candidates. The LLM only sees 5. A lightweight keyword-overlap scorer picks them, which keeps the prompt short without loading a model. How much it improves answers has not been measured yet.",
       },
     ],
     results: [
@@ -317,7 +320,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       { metric: "Infrastructure cost", value: "$0 (free tier)" },
     ],
     improvements: [
-      "Add faithfulness and context-precision evals via Ragas or DeepEval. I have retrieval metrics but not answer-quality metrics.",
+      "Add evals: a test set with known answers and source pages, recall@5 for each retrieval setup and citation accuracy.",
       "Experiment with hypothetical document embeddings (HyDE) for queries that are short and underspecified.",
       "Swap the reranker from a heuristic to a cross-encoder model for higher-precision top-k selection.",
     ],
@@ -325,7 +328,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       "Retrieval engineering beyond naïve dense vector search",
       "Reciprocal Rank Fusion and reranking as production patterns",
       "Memory-constrained deployment and zero-cost architecture",
-      "Citation enforcement for grounded answers",
+      "Prompted citations that point to the exact page",
       "Trade-off thinking: latency vs memory vs answer quality",
     ],
   },

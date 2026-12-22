@@ -56,13 +56,13 @@ export const projects: Project[] = [
     slug: "sentinel-ai",
     title: "Sentinel AI",
     tagline:
-      "Autonomous retail intelligence agent. Monitors performance on an hourly schedule, flags anomalies via z-score analysis and dispatches email alerts without a human in the loop.",
-    category: "Agentic AI",
+      "Scheduled retail monitoring with LLM-written reports. Python checks sales and stock and flags anomalies with z-scores, then an LLM turns the numbers into a short report with recommendations. Every run leaves a step-by-step trace.",
+    category: "LLM Workflow",
     year: "2026",
     stack: [
       "Python",
       "FastAPI",
-      "Llama 3.3 70B",
+      "GPT-OSS 120B",
       "Groq",
       "SQLite",
       "APScheduler",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     slug: "doc-cypher",
     title: "DocCypher",
     tagline:
-      "Hybrid RAG document intelligence system. Citation-enforced, page-grounded answers from PDFs using BM25 + dense vector retrieval fused via Reciprocal Rank Fusion and reranked for LLM context.",
+      "Hybrid RAG document intelligence system. Answers questions from PDFs with page-level citations, using BM25 and dense vector retrieval fused with Reciprocal Rank Fusion and reranked by keyword overlap.",
     category: "RAG · Retrieval",
     year: "2026",
     stack: [
@@ -121,7 +121,6 @@ export const projects: Project[] = [
     category: "NL-to-SQL",
     year: "2026",
     stack: ["Python", "FastAPI", "MySQL", "React", "NLP"],
-    liveUrl: "https://retail-iq-copilot.vercel.app",
     githubUrl: "https://github.com/Arjunn28/retail-iq-copilot",
     featured: false,
     metric: { label: "Queries supported", value: "20+ intents" },
@@ -141,7 +140,7 @@ export const experience: ExperienceItem[] = [
   {
     role: "Data Analyst",
     company: "Fortune 50 Retailer",
-    period: "Aug 2023 – Present",
+    period: "Aug 2023 – Jul 2026",
     location: "Bengaluru, India",
     bullets: [
       "Architected an AI agent deployed across 167 business categories that replaced dependency on external category managers, orchestrating LLM calls governed by structured prompts and guardrails",

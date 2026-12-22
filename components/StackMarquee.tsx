@@ -24,7 +24,7 @@ const stack = [
   "PROMPT ENGINEERING",
   "GUARDRAILS",
   "MULTI-AGENT",
-  "LLAMA 3.3",
+  "GPT-OSS",
   "GROQ",
   "FASTAPI",
   "REST APIS",
