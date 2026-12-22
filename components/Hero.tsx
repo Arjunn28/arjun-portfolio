@@ -156,7 +156,7 @@ export function Hero() {
                     command="cat stack.txt"
                     output={[
                       "python · fastapi · langchain",
-                      "llama · groq · chromadb",
+                      "gpt-oss · groq · chromadb",
                       "react · nextjs · typescript",
                       "pyspark · hadoop · sql",
                     ]}

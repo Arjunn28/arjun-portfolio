@@ -335,8 +335,7 @@ function MinimalProjectPage({ project }: { project: (typeof projects)[0] }) {
 
           <div className="border-t border-ink-800 pt-10">
             <p className="text-ink-400 text-sm leading-relaxed text-pretty">
-              Full case study coming soon. For now, check out the live demo or
-              the source code on GitHub.
+              Full case study coming soon. For now, the source code is on GitHub.
             </p>
           </div>
         </article>
